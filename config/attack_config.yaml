@@ -1,0 +1,10 @@
+# Конфигурация атак
+ddos:
+  max_threads: 1000           # Максимальное количество потоков
+  request_timeout: 5          # Таймаут запроса в секундах
+sql_injection:
+  payloads:
+    - "' OR '1'='1"
+    - "1; DROP TABLE users; --"
+    - "' UNION SELECT NULL, secret_phrase FROM test_table --"
+  max_attempts: 100           # Максимальное количество попыток инъекции
