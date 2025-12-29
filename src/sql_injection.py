@@ -9,10 +9,10 @@ class SQLInjection:
     
     def try_injection(self, payload):
         try:
-            url = f"http://{self.domain}/login"  # Предполагаемый эндпоинт
+            url = f"http://{self.domain}/login"  
             data = {"username": payload, "password": "dummy"}
             response = requests.post(url, data=data)
-            if "secret_phrase" in response.text:  # Предполагается, что фраза возвращается в ответе
+            if "secret_phrase" in response.text:  
                 return response.text
             return None
         except requests.RequestException as e:
